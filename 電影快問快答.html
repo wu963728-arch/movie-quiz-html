@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>電影快問快答｜角頭2 × 神鬼奇航</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif;background:#09090f;color:#f0f0f0;min-height:100vh;overflow-x:hidden}
+.screen{display:none;min-height:100vh;padding:1rem;flex-direction:column;align-items:center}
+.screen.active{display:flex}
+
+/* Stars */
+#stars{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden}
+.star{position:absolute;border-radius:50%;background:#fff;animation:twinkle 3s infinite}
+@keyframes twinkle{0%,100%{opacity:.2;transform:scale(1)}50%{opacity:.9;transform:scale(1.6)}}
+
+/* Menu */
+.menu-header{text-align:center;padding:3rem 1rem 1.5rem;position:relative;z-index:1}
+.menu-title{font-size:clamp(1.8rem,5vw,3rem);font-weight:900;letter-spacing:.05em;margin-bottom:.4rem;background:linear-gradient(135deg,#c0392b 0%,#FFD700 50%,#2980b9 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;filter:drop-shadow(0 0 20px rgba(255,215,0,.3))}
+.menu-sub{font-size:.95rem;color:#888;letter-spacing:.08em}
+
+.movie-cards{display:flex;gap:1.5rem;flex-wrap:wrap;justify-content:center;padding:1.5rem 1rem;position:relative;z-index:1}
+.movie-card{width:min(300px,90vw);border-radius:18px;padding:2rem;cursor:pointer;transition:transform .3s,box-shadow .3s;position:relative;overflow:hidden}
+.movie-card:hover{transform:translateY(-8px) scale(1.03)}
+.card-gang{background:linear-gradient(135deg,#1a0505,#3d0c0c);border:2px solid #c0392b;box-shadow:0 8px 32px rgba(192,57,43,.3)}
+.card-gang:hover{box-shadow:0 20px 50px rgba(192,57,43,.5)}
+.card-pirate{background:linear-gradient(135deg,#030f1a,#0d2b4a);border:2px solid #c8a200;box-shadow:0 8px 32px rgba(255,215,0,.2)}
+.card-pirate:hover{box-shadow:0 20px 50px rgba(255,215,0,.4)}
+.card-emoji{font-size:3rem;margin-bottom:1rem;display:block}
+.card-title{font-size:1.4rem;font-weight:900;margin-bottom:.5rem}
+.card-gang .card-title{color:#e74c3c}
+.card-pirate .card-title{color:#FFD700}
+.card-desc{font-size:.88rem;color:#aaa;margin-bottom:1.5rem;line-height:1.65}
+.card-tags{display:flex;flex-wrap:wrap;gap:.5rem}
+.card-tag{padding:.3rem .8rem;border-radius:20px;font-size:.8rem;font-weight:700}
+.card-gang .card-tag{background:rgba(192,57,43,.2);color:#e74c3c;border:1px solid #c0392b}
+.card-pirate .card-tag{background:rgba(255,215,0,.1);color:#FFD700;border:1px solid #c8a200}
+.card-best{margin-top:1rem;font-size:.82rem;color:#666}
+.card-best span{font-weight:700}
+.card-gang .card-best span{color:#e74c3c}
+.card-pirate .card-best span{color:#FFD700}
+
+.btn-all{margin:.5rem;padding:1rem 3rem;font-size:1.1rem;font-weight:700;border:none;border-radius:50px;cursor:pointer;font-family:inherit;background:linear-gradient(135deg,#c0392b,#FFD700,#2980b9);background-size:200% 200%;color:#000;animation:gShift 3s ease infinite;box-shadow:0 4px 20px rgba(255,215,0,.3);position:relative;z-index:1;transition:transform .2s,box-shadow .2s}
+.btn-all:hover{transform:translateY(-3px) scale(1.05);box-shadow:0 10px 30px rgba(255,215,0,.5)}
+@keyframes gShift{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.btn-trailer-link{margin-top:.8rem;padding:.7rem 2rem;font-size:.95rem;font-weight:600;border:2px solid #444;border-radius:50px;cursor:pointer;background:transparent;color:#aaa;font-family:inherit;transition:all .3s;position:relative;z-index:1}
+.btn-trailer-link:hover{border-color:#FFD700;color:#FFD700;box-shadow:0 0 20px rgba(255,215,0,.2)}
+
+/* Quiz */
+.quiz-header{width:100%;max-width:620px;display:flex;align-items:center;justify-content:space-between;padding:1rem 0;position:relative;z-index:1}
+.q-label{font-size:.9rem;font-weight:700;padding:.3rem 1rem;border-radius:20px}
+.lgang{background:rgba(192,57,43,.2);color:#e74c3c;border:1px solid #c0392b}
+.lpirate{background:rgba(255,215,0,.1);color:#FFD700;border:1px solid #c8a200}
+.lall{background:rgba(100,100,255,.15);color:#8888ff;border:1px solid #6666cc}
+.q-score{font-size:1rem;font-weight:700;color:#FFD700}
+
+.timer-wrap{position:relative;width:76px;height:76px}
+.timer-svg{width:76px;height:76px;transform:rotate(-90deg)}
+.t-bg{fill:none;stroke:#2a2a3a;stroke-width:6}
+.t-prog{fill:none;stroke:#2ecc71;stroke-width:6;stroke-linecap:round;stroke-dasharray:220;stroke-dashoffset:0;transition:stroke-dashoffset 1s linear,stroke .3s}
+.t-num{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:1.4rem;font-weight:900;color:#2ecc71}
+
+.progress-bar{width:100%;max-width:620px;height:6px;background:#1e1e2e;border-radius:3px;overflow:hidden;margin-bottom:1rem;position:relative;z-index:1}
+.progress-fill{height:100%;background:linear-gradient(90deg,#c0392b,#FFD700);border-radius:3px;transition:width .5s ease}
+
+.q-card{width:100%;max-width:620px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:2rem;margin-bottom:1.2rem;position:relative;z-index:1;backdrop-filter:blur(10px)}
+.q-num{font-size:.82rem;color:#666;margin-bottom:.7rem}
+.q-text{font-size:clamp(1rem,3vw,1.25rem);font-weight:700;line-height:1.65}
+
+.answers-grid{width:100%;max-width:620px;display:grid;grid-template-columns:1fr 1fr;gap:.8rem;position:relative;z-index:1}
+@media(max-width:460px){.answers-grid{grid-template-columns:1fr}}
+.ans-btn{padding:.9rem 1rem;border-radius:12px;border:2px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:#f0f0f0;font-size:.93rem;font-family:inherit;font-weight:600;cursor:pointer;transition:all .2s;text-align:left;line-height:1.4}
+.ans-btn:hover:not(.disabled){border-color:rgba(255,215,0,.5);background:rgba(255,215,0,.07);transform:translateY(-2px)}
+.ans-btn.correct{border-color:#2ecc71!important;background:rgba(46,204,113,.2)!important;color:#2ecc71!important}
+.ans-btn.wrong{border-color:#e74c3c!important;background:rgba(231,76,60,.2)!important;color:#e74c3c!important}
+.ans-btn.disabled{cursor:not-allowed;pointer-events:none}
+.ans-letter{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.1);font-size:.75rem;margin-right:.5rem;font-weight:700;flex-shrink:0}
+
+.streak-bar{position:relative;z-index:1;font-size:.85rem;color:#aaa;margin-top:.8rem;min-height:22px;text-align:center}
+.streak-on{color:#FFD700;font-weight:700}
+
+/* Results */
+.results-wrap{width:100%;max-width:500px;text-align:center;padding:2rem 1rem;position:relative;z-index:1}
+.r-trophy{font-size:5rem;margin-bottom:.5rem;display:block;animation:bob 1.2s ease infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.r-title{font-size:1.8rem;font-weight:900;margin-bottom:.3rem}
+.r-score{font-size:4rem;font-weight:900;background:linear-gradient(135deg,#FFD700,#FFA500);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin:1rem 0}
+.r-stats{display:flex;justify-content:center;gap:2.5rem;padding:1.2rem;background:rgba(255,255,255,.05);border-radius:14px;margin:1rem 0}
+.stat-v{font-size:1.5rem;font-weight:900;color:#FFD700}
+.stat-l{font-size:.78rem;color:#666;margin-top:.2rem}
+.r-msg{font-size:1.05rem;color:#aaa;margin:1rem 0 1.5rem;line-height:1.65}
+.new-rec{display:inline-block;padding:.4rem 1.4rem;background:rgba(255,215,0,.1);border:1px solid #FFD700;border-radius:20px;color:#FFD700;font-size:.88rem;font-weight:700;margin-bottom:1rem;animation:glow 1.5s ease infinite}
+@keyframes glow{0%,100%{box-shadow:0 0 10px rgba(255,215,0,.2)}50%{box-shadow:0 0 25px rgba(255,215,0,.6)}}
+.r-btns{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center}
+.btn-pri{padding:.85rem 2.2rem;border-radius:50px;font-size:.98rem;font-weight:700;border:none;cursor:pointer;font-family:inherit;transition:all .3s;background:linear-gradient(135deg,#c0392b,#FFD700);color:#000}
+.btn-pri:hover{transform:translateY(-3px);box-shadow:0 8px 25px rgba(255,215,0,.4)}
+.btn-sec{padding:.85rem 2.2rem;border-radius:50px;font-size:.98rem;font-weight:700;border:2px solid #444;cursor:pointer;background:transparent;color:#aaa;font-family:inherit;transition:all .3s}
+.btn-sec:hover{border-color:#aaa;color:#f0f0f0}
+
+/* Review */
+.review-wrap{width:100%;max-width:620px;position:relative;z-index:1;padding:1rem 0}
+.review-title{font-size:1.3rem;font-weight:900;text-align:center;margin-bottom:1rem}
+.review-item{padding:1rem;border-radius:12px;margin-bottom:.8rem;border:1px solid transparent}
+.rev-correct{background:rgba(46,204,113,.08);border-color:rgba(46,204,113,.3)}
+.rev-wrong{background:rgba(231,76,60,.08);border-color:rgba(231,76,60,.3)}
+.rev-q{font-size:.9rem;font-weight:700;margin-bottom:.5rem}
+.rev-a{font-size:.85rem;color:#aaa}
+.rev-a .ok{color:#2ecc71;font-weight:700}
+.rev-a .bad{color:#e74c3c;font-weight:700}
+.review-back-btn{display:block;margin:1rem auto;padding:.7rem 2rem;border-radius:50px;font-size:.95rem;font-weight:700;border:2px solid #444;cursor:pointer;background:transparent;color:#aaa;font-family:inherit;transition:all .3s}
+.review-back-btn:hover{border-color:#FFD700;color:#FFD700}
+
+/* Trailers */
+.trailers-wrap{width:100%;max-width:700px;padding:2rem 1rem;position:relative;z-index:1}
+.trailers-title{font-size:1.8rem;font-weight:900;text-align:center;margin-bottom:2rem}
+.tr-section{border-radius:16px;padding:1.5rem;margin-bottom:1.5rem}
+.tr-gang{background:linear-gradient(135deg,#1a0505,#3d0c0c);border:1px solid rgba(192,57,43,.4)}
+.tr-pirate{background:linear-gradient(135deg,#030f1a,#0d2b4a);border:1px solid rgba(255,215,0,.25)}
+.tr-movie-title{font-size:1.2rem;font-weight:900;margin-bottom:.5rem}
+.tr-gang .tr-movie-title{color:#e74c3c}
+.tr-pirate .tr-movie-title{color:#FFD700}
+.tr-desc{font-size:.88rem;color:#aaa;line-height:1.65;margin-bottom:1rem}
+.tr-links{display:flex;flex-wrap:wrap;gap:.7rem}
+.tr-link{display:inline-flex;align-items:center;gap:.4rem;padding:.55rem 1.1rem;border-radius:8px;text-decoration:none;font-size:.88rem;font-weight:700;transition:all .2s}
+.lk-yt{background:rgba(255,0,0,.12);border:1px solid rgba(255,60,60,.4);color:#ff5555}
+.lk-yt:hover{background:rgba(255,0,0,.22);transform:translateY(-2px);box-shadow:0 4px 15px rgba(255,0,0,.2)}
+.lk-info{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.15);color:#aaa}
+.lk-info:hover{border-color:#aaa;color:#f0f0f0}
+.tr-note{text-align:center;padding:.8rem;color:#555;font-size:.82rem;line-height:1.6}
+.back-btn{display:block;margin:1rem auto;padding:.8rem 2.5rem;border-radius:50px;font-size:.98rem;font-weight:700;border:2px solid #444;cursor:pointer;background:transparent;color:#aaa;font-family:inherit;transition:all .3s}
+.back-btn:hover{border-color:#FFD700;color:#FFD700}
+
+/* Animations */
+@keyframes slideIn{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+.anim{animation:slideIn .45s ease both}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.shake{animation:shake .45s ease}
+
+/* Toast */
+.toast{position:fixed;top:1.2rem;left:50%;transform:translateX(-50%) translateY(-120px);padding:.75rem 2rem;border-radius:50px;font-size:1.05rem;font-weight:700;transition:transform .3s;z-index:200;white-space:nowrap}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.toast-ok{background:rgba(46,204,113,.92);color:#fff}
+.toast-bad{background:rgba(231,76,60,.92);color:#fff}
+
+/* Score popup */
+.score-pop{position:fixed;pointer-events:none;font-size:1.4rem;font-weight:900;color:#FFD700;z-index:200;animation:sfloat 1.4s ease forwards}
+@keyframes sfloat{0%{opacity:1;transform:translateY(0) scale(1.2)}100%{opacity:0;transform:translateY(-70px) scale(.6)}}
+
+/* Confetti */
+.conf{position:fixed;pointer-events:none;border-radius:2px;z-index:300;animation:cfall var(--d,3s) ease forwards}
+@keyframes cfall{0%{transform:translateY(-10px) rotate(0deg);opacity:1}100%{transform:translateY(100vh) rotate(720deg);opacity:0}}
+
+/* Advanced mode */
+.adv-divider{width:100%;max-width:660px;display:flex;align-items:center;gap:1rem;padding:.5rem 1rem;position:relative;z-index:1;margin-top:.5rem}
+.adv-divider::before,.adv-divider::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,#8b5cf6,transparent)}
+.adv-divider-label{font-size:.82rem;font-weight:700;color:#a78bfa;letter-spacing:.12em;white-space:nowrap}
+.adv-cards{display:flex;gap:1.2rem;flex-wrap:wrap;justify-content:center;padding:.5rem 1rem;position:relative;z-index:1}
+.card-adv-gang{background:linear-gradient(135deg,#180520,#3b0a4a);border:2px solid #9b59b6;box-shadow:0 8px 28px rgba(155,89,182,.3)}
+.card-adv-gang:hover{box-shadow:0 20px 48px rgba(155,89,182,.55)}
+.card-adv-gang .card-title{color:#c084fc}
+.card-adv-gang .card-tag{background:rgba(155,89,182,.2);color:#c084fc;border:1px solid #9b59b6}
+.card-adv-gang .card-best span{color:#c084fc}
+.card-adv-pirate{background:linear-gradient(135deg,#030d1f,#1a0d3b);border:2px solid #6366f1;box-shadow:0 8px 28px rgba(99,102,241,.25)}
+.card-adv-pirate:hover{box-shadow:0 20px 48px rgba(99,102,241,.5)}
+.card-adv-pirate .card-title{color:#818cf8}
+.card-adv-pirate .card-tag{background:rgba(99,102,241,.18);color:#818cf8;border:1px solid #6366f1}
+.card-adv-pirate .card-best span{color:#818cf8}
+.adv-badge{display:inline-block;font-size:.7rem;font-weight:900;letter-spacing:.1em;padding:.15rem .6rem;border-radius:4px;background:rgba(168,85,247,.25);color:#c084fc;border:1px solid #9b59b6;margin-left:.5rem;vertical-align:middle}
+.btn-adv-all{margin:.4rem;padding:.85rem 2.5rem;font-size:1rem;font-weight:700;border:none;border-radius:50px;cursor:pointer;font-family:inherit;background:linear-gradient(135deg,#9b59b6,#6366f1,#8b5cf6);background-size:200% 200%;color:#fff;animation:gShift 3s ease infinite;box-shadow:0 4px 20px rgba(139,92,246,.4);position:relative;z-index:1;transition:transform .2s,box-shadow .2s}
+.btn-adv-all:hover{transform:translateY(-3px) scale(1.05);box-shadow:0 10px 30px rgba(139,92,246,.6)}
+.ladv{background:rgba(139,92,246,.18);color:#c084fc;border:1px solid #9b59b6}
+</style>
+</head>
+<body>
+
+<div id="stars"></div>
+<div class="toast" id="toast"></div>
+
+<!-- ========== MENU ========== -->
+<div id="screen-menu" class="screen active">
+  <div class="menu-header anim">
+    <div class="menu-title">🎬 電影快問快答</div>
+    <div class="menu-sub">角頭2 × 神鬼奇航　｜　測試你的電影知識！</div>
+  </div>
+
+  <div class="movie-cards">
+    <div class="movie-card card-gang anim" style="animation-delay:.08s" onclick="startQuiz('gang')">
+      <span class="card-emoji">🔪</span>
+      <div class="card-title">角頭2：王者再起</div>
+      <div class="card-desc">台灣本土幫派電影，重情重義的黑道世界。你對台灣角頭文化了解多少？</div>
+      <div class="card-tags"><span class="card-tag">台灣電影</span><span class="card-tag">10 題</span></div>
+      <div class="card-best">最高紀錄：<span id="best-gang">尚未挑戰</span></div>
+    </div>
+    <div class="movie-card card-pirate anim" style="animation-delay:.18s" onclick="startQuiz('pirate')">
+      <span class="card-emoji">☠️</span>
+      <div class="card-title">神鬼奇航</div>
+      <div class="card-desc">傳奇海盜傑克·史派羅的加勒比海冒險，黑珍珠號揚帆起航！</div>
+      <div class="card-tags"><span class="card-tag">好萊塢電影</span><span class="card-tag">10 題</span></div>
+      <div class="card-best">最高紀錄：<span id="best-pirate">尚未挑戰</span></div>
+    </div>
+  </div>
+
+  <button class="btn-all" onclick="startQuiz('all')">⚡ 混合挑戰 20 題</button>
+  <button class="btn-trailer-link" onclick="go('trailers')">🎞 觀看電影預告片</button>
+
+  <div class="adv-divider"><span class="adv-divider-label">🔥 進 階 模 式</span></div>
+  <div style="color:#a78bfa;font-size:.82rem;text-align:center;position:relative;z-index:1;margin-bottom:.3rem;">根據電影劇情、預告片場景與幕後細節出題，難度大幅提升！</div>
+
+  <div class="adv-cards">
+    <div class="movie-card card-adv-gang anim" style="animation-delay:.08s" onclick="startQuiz('gang-adv')">
+      <span class="card-emoji">⚔️</span>
+      <div class="card-title">角頭2 進階<span class="adv-badge">HARD</span></div>
+      <div class="card-desc">深入幫派文化細節、劇情場景與台灣在地知識，你看懂幾成？</div>
+      <div class="card-tags"><span class="card-tag">劇情深度</span><span class="card-tag">10 題</span></div>
+      <div class="card-best">最高紀錄：<span id="best-gang-adv">尚未挑戰</span></div>
+    </div>
+    <div class="movie-card card-adv-pirate anim" style="animation-delay:.18s" onclick="startQuiz('pirate-adv')">
+      <span class="card-emoji">💀</span>
+      <div class="card-title">神鬼奇航 進階<span class="adv-badge">HARD</span></div>
+      <div class="card-desc">開場名場面、詛咒細節、幕後秘辛，真正的海盜迷才答得出來！</div>
+      <div class="card-tags"><span class="card-tag">電影細節</span><span class="card-tag">10 題</span></div>
+      <div class="card-best">最高紀錄：<span id="best-pirate-adv">尚未挑戰</span></div>
+    </div>
+  </div>
+  <button class="btn-adv-all" onclick="startQuiz('adv-all')">💥 進階混合挑戰 20 題</button>
+</div>
+
+<!-- ========== QUIZ ========== -->
+<div id="screen-quiz" class="screen">
+  <div class="quiz-header">
+    <span class="q-label lgang" id="qLabel">角頭2</span>
+    <div class="timer-wrap">
+      <svg class="timer-svg" viewBox="0 0 76 76">
+        <circle class="t-bg" cx="38" cy="38" r="32"/>
+        <circle class="t-prog" id="tProg" cx="38" cy="38" r="32"/>
+      </svg>
+      <div class="t-num" id="tNum">15</div>
+    </div>
+    <div class="q-score">⭐ <span id="qScore">0</span></div>
+  </div>
+
+  <div class="progress-bar"><div class="progress-fill" id="pFill"></div></div>
+
+  <div class="q-card anim" id="qCard">
+    <div class="q-num" id="qNum">第 1 題，共 10 題</div>
+    <div class="q-text" id="qText">載入中…</div>
+  </div>
+
+  <div class="answers-grid" id="aGrid"></div>
+  <div class="streak-bar" id="streakBar"></div>
+</div>
+
+<!-- ========== RESULTS ========== -->
+<div id="screen-results" class="screen">
+  <div class="results-wrap anim">
+    <span class="r-trophy" id="rTrophy">🏆</span>
+    <div class="r-title" id="rTitle">恭喜完成！</div>
+    <div class="r-score" id="rScore">0 分</div>
+    <div class="r-stats">
+      <div><div class="stat-v" id="sCorrect">0/10</div><div class="stat-l">答對</div></div>
+      <div><div class="stat-v" id="sAcc">0%</div><div class="stat-l">正確率</div></div>
+      <div><div class="stat-v" id="sBest">0連</div><div class="stat-l">最長連擊</div></div>
+    </div>
+    <div class="new-rec" id="newRec" style="display:none">🎉 新紀錄！</div>
+    <div class="r-msg" id="rMsg"></div>
+    <div class="r-btns">
+      <button class="btn-pri" onclick="replayQuiz()">🔄 再玩一次</button>
+      <button class="btn-sec" onclick="showReview()">📋 查看解析</button>
+      <button class="btn-sec" onclick="go('menu')">🏠 主選單</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== REVIEW ========== -->
+<div id="screen-review" class="screen">
+  <div class="review-wrap anim">
+    <div class="review-title">📋 答題解析</div>
+    <div id="reviewList"></div>
+    <button class="review-back-btn" onclick="go('results')">← 返回結果</button>
+  </div>
+</div>
+
+<!-- ========== TRAILERS ========== -->
+<div id="screen-trailers" class="screen">
+  <div class="trailers-wrap anim">
+    <div class="trailers-title">🎞 電影預告片</div>
+
+    <div class="tr-section tr-gang">
+      <div class="tr-movie-title">🔪 角頭2：王者再起（2018）</div>
+      <div class="tr-desc">
+        台灣本土電影代表作，以真實黑道文化為背景，刻畫兄弟之間的情義與地盤爭奪。熱血、義氣、台灣味十足，是台灣電影工業的重要里程碑。
+      </div>
+      <div class="tr-links">
+        <a class="tr-link lk-yt" href="https://www.youtube.com/results?search_query=角頭2+王者再起+官方預告片" target="_blank" rel="noopener">▶ YouTube 搜尋預告片</a>
+        <a class="tr-link lk-yt" href="https://www.youtube.com/results?search_query=角頭2+王者再起+完整版" target="_blank" rel="noopener">▶ 搜尋完整版資訊</a>
+        <a class="tr-link lk-info" href="https://www.youtube.com/results?search_query=角頭+台灣電影+Brother+2015" target="_blank" rel="noopener">🔍 角頭1 預告</a>
+      </div>
+    </div>
+
+    <div class="tr-section tr-pirate">
+      <div class="tr-movie-title">☠️ 神鬼奇航系列（Pirates of the Caribbean）</div>
+      <div class="tr-desc">
+        迪士尼傳奇海盜冒險系列，強尼·戴普飾演個性鮮明的傑克·史派羅船長。從《鬼盜船魔咒》(2003) 到《死無對證》(2017) 共五集，充滿奇幻冒險與海盜傳說。
+      </div>
+      <div class="tr-links">
+        <a class="tr-link lk-yt" href="https://www.youtube.com/results?search_query=Pirates+of+the+Caribbean+official+trailer" target="_blank" rel="noopener">▶ 英文版官方預告</a>
+        <a class="tr-link lk-yt" href="https://www.youtube.com/results?search_query=神鬼奇航+加勒比海盜+預告片+中文" target="_blank" rel="noopener">▶ 中文版預告</a>
+        <a class="tr-link lk-info" href="https://www.youtube.com/results?search_query=Disney+Pirates+Caribbean+Jack+Sparrow+clip" target="_blank" rel="noopener">🔍 精彩片段</a>
+      </div>
+    </div>
+
+    <div class="tr-note">
+      點擊連結後將在 YouTube 搜尋相關影片<br>
+      完整電影可在 Disney+（神鬼奇航）、各大台灣串流平台（角頭2）收看
+    </div>
+
+    <button class="back-btn" onclick="go('menu')">← 返回主選單</button>
+  </div>
+</div>
+
+<script>
+// ===== DATA =====
+const DATA = {
+  gang: {
+    label:'角頭2', cls:'lgang',
+    questions:[
+      {q:'角頭2的完整片名是什麼？',
+       o:['角頭2：浪流連','角頭2：王者再起','角頭2：決戰台灣','角頭2：黑道風雲'],a:1},
+      {q:'角頭系列電影主要描述台灣哪種題材？',
+       o:['政治選舉','商業金融犯罪','黑道幫派文化','警察緝毒行動'],a:2},
+      {q:'角頭2大約在哪一年上映？',
+       o:['2016年','2017年','2018年','2019年'],a:2},
+      {q:'在台灣幫派文化中，「角頭」這個詞指的是什麼？',
+       o:['一種冷兵器','地盤的老大或頭目','特定幫派的名稱','警察局的俚語'],a:1},
+      {q:'角頭系列故事發生的主要地點是台灣哪個城市？',
+       o:['台中','高雄','台南','基隆'],a:3},
+      {q:'角頭第一集（角頭1）是哪年上映的？',
+       o:['2013年','2014年','2015年','2016年'],a:2},
+      {q:'關於角頭電影系列，以下哪個描述最為正確？',
+       o:['純粹虛構，與台灣文化無關','以台灣本土幫派文化為背景創作','改編自日本漫畫作品','翻拍自香港黑幫電影'],a:1},
+      {q:'角頭電影中，兄弟之間最重視的核心價值觀是什麼？',
+       o:['金錢至上','義氣與忠誠','個人主義','服從法律'],a:1},
+      {q:'角頭2中，主角們面臨的核心衝突是什麼？',
+       o:['與外國勢力對抗','地盤爭奪與派系鬥爭','追捕連環殺手','揭發政治腐敗'],a:1},
+      {q:'角頭電影反映了台灣社會中哪種特殊的文化現象？',
+       o:['廟宇信仰文化','里長選舉文化','地方角頭與黑白兩道文化','夜市攤販文化'],a:2}
+    ]
+  },
+  pirate: {
+    label:'神鬼奇航', cls:'lpirate',
+    questions:[
+      {q:'誰主演了傑克·史派羅（Jack Sparrow）船長？',
+       o:['布萊德·彼特','強尼·戴普','奧蘭多·布魯','連恩·尼遜'],a:1},
+      {q:'傑克船長的傳奇帆船名叫什麼？',
+       o:['飛翔荷蘭人號','黑龍號','黑珍珠號','海盜王號'],a:2},
+      {q:'傑克船長走路時有什麼著名特色？',
+       o:['一拐一拐地走','東倒西歪、像喝醉一樣','筆直挺拔像軍人','倒退著走路'],a:1},
+      {q:'傑克船長最愛喝的飲料是什麼？',
+       o:['威士忌','伏特加','蘭姆酒','白蘭地'],a:2},
+      {q:'神鬼奇航英文原名是？',
+       o:['Sea Pirates','Caribbean Pirates','Pirates of the Caribbean','Ocean Buccaneers'],a:2},
+      {q:'大衛·瓊斯（Davy Jones）外貌上最顯眼的特徵是什麼？',
+       o:['金色獨眼罩','章魚觸鬚般的頭部鬍鬚','火焰色頭髮','全身覆蓋鯊魚皮'],a:1},
+      {q:'大衛·瓊斯的鬼船叫什麼名字？',
+       o:['黑色死神號','海底幽靈號','飛翔的荷蘭人號','永恆號'],a:2},
+      {q:'傑克船長的魔法羅盤有什麼特殊能力？',
+       o:['能精準預測天氣變化','指向持有者最渴望的事物','找到所有海盜隱藏寶藏','顯示世界完整地圖'],a:1},
+      {q:'神鬼奇航第一集的副標題是什麼？',
+       o:['世界的盡頭','鬼盜船魔咒','神鬼傳奇','死無對證'],a:1},
+      {q:'威爾·透納（Will Turner）在第一集中的職業是什麼？',
+       o:['水手','海盜','鐵匠','商人'],a:2}
+    ]
+  }
+};
+
+// ===== ADVANCED DATA =====
+const ADVDATA = {
+  gang: {
+    label:'角頭2 進階', cls:'ladv',
+    questions:[
+      {q:'【預告片場景】角頭2預告中，主角們的衝突與械鬥最常發生在哪種場所？',
+       o:['高樓大廈辦公室','街頭、廟口、巷弄等草根場所','五星級夜店豪華包廂','山林秘密基地'],a:1},
+      {q:'【文化細節】台灣角頭文化中，兄弟入夥起誓通常是在哪位神明面前進行？',
+       o:['媽祖','玉皇大帝','關聖帝君（關公）','土地公'],a:2},
+      {q:'【人物特質】角頭電影裡，「大哥」對小弟最核心的責任是什麼？',
+       o:['讓兄弟賺更多錢','罩著兄弟，出事一起扛','訓練兄弟的格鬥技術','嚴格管理地盤帳目'],a:1},
+      {q:'【在地特色】角頭電影中，幫派收取「保護費」的對象，以哪類場所最常見？',
+       o:['銀行與金融機構','市場攤販、夜市商家與娛樂場所','學校與補習班','醫院與診所'],a:1},
+      {q:'【角色服裝】角頭電影裡，幫派角色的服裝風格通常是？',
+       o:['西裝筆挺、風衣外套','迷彩軍服、戰鬥靴','花襯衫、金項鍊、寬褲的台客風格','全身黑色緊身衣'],a:2},
+      {q:'【對白風格】角頭電影大量使用台語對白，這樣的設計主要目的是？',
+       o:['降低配音與翻譯成本','真實還原台灣草根文化的語言環境','因為演員只會說台語','主要為了吸引日本市場'],a:1},
+      {q:'【械鬥細節】角頭電影中，幫派火拼使用的主要武器是哪類？',
+       o:['槍枝（手槍、步槍）','炸藥與燃燒彈','刀械、球棒等冷兵器','弩弓與長劍'],a:2},
+      {q:'【在地場景】最能代表角頭故事發生地——基隆的鏡頭，通常拍的是哪些場景？',
+       o:['101大樓與信義商圈','基隆港口、廟口夜市與老社區街道','淡水老街與漁人碼頭','九份山城與煤礦遺址'],a:1},
+      {q:'【人物關係】角頭2中，當一名兄弟出賣幫派或背叛大哥，片中展現的態度是？',
+       o:['原諒並給予第二次機會','向警察舉報讓法律處理','以幫規家法嚴懲，視為不可饒恕之罪','趕出幫派息事寧人'],a:2},
+      {q:'【主題意涵】角頭2片名「王者再起」最深層傳達的精神是？',
+       o:['金錢與地盤才是王道','老大換人做，新勢力崛起','即使跌倒，仍以兄弟情義重新站起','台灣幫派要比外國黑幫更厲害'],a:2}
+    ]
+  },
+  pirate: {
+    label:'神鬼奇航 進階', cls:'ladv',
+    questions:[
+      {q:'【開場名場面】第一集《鬼盜船魔咒》中，傑克船長是怎麼進入特納港的？',
+       o:['游泳上岸，把水抖掉後若無其事走進城','乘坐幾乎沉沒的破船，恰好踩上碼頭後船才沉','偷了港口一艘划艇划進來','藏在漁船的貨艙偷渡入港'],a:1},
+      {q:'【詛咒細節】第一集中，黑珍珠號受詛咒的船員在月光下會有什麼變化？',
+       o:['全身皮膚變成藍色發光','變成骷髏，感受不到任何飲食或感官','憑空消失，只剩聲音','身體凍結靜止無法動彈'],a:1},
+      {q:'【首次交手】第一集中，傑克船長和威爾·透納首次交手的場所在哪裡？',
+       o:['港口碼頭旁','碼頭酒吧裡','布朗先生的鐵匠鋪','海邊懸崖上'],a:2},
+      {q:'【海中怪獸】第二集《加勒比海神的寶藏》中，大衛·瓊斯放出了什麼巨獸來攻擊船隻？',
+       o:['史前巨型海蛇','克拉肯（Kraken）海怪','憤怒的鯊魚群','石化海洋怪獸'],a:1},
+      {q:'【詛咒解除】第一集的阿茲特克黃金幣詛咒，必須怎麼做才能解除？',
+       o:['在月圓之夜將金幣全數拋入大海','找大巫師施法解除詛咒','歸還所有882枚金幣並以血祭奉還','將黃金完全熔化毀掉'],a:2},
+      {q:'【幕後秘辛】傑克船長東倒西歪的走路風格，強尼·戴普承認主要參考了哪位搖滾明星？',
+       o:['麥可·傑克森（月球漫步）','吉米·亨德里克斯（左手彈吉他）','大衛·鮑伊（Ziggy Stardust）','滾石樂團吉他手基思·理查茲（Keith Richards）'],a:3},
+      {q:'【第五集預告】薩拉薩船長（Salazar）被困在魔鬼三角（Devil\'s Triangle）的原因是？',
+       o:['大衛·瓊斯將他詛咒囚禁','海神波賽頓的懲罰','年輕的傑克·史派羅用計將他引入，困住他的船','英國皇家海軍的秘密武器'],a:2},
+      {q:'【第一集】巴博薩船長奪走黑珍珠號後，把傑克遺棄在什麼地方？',
+       o:['冰冷荒涼的北海小島','一座無人沙洲荒島，僅有一把手槍','大衛·瓊斯的海底監獄','鬼盜船的底艙鐵籠中'],a:1},
+      {q:'【第三集】《世界的盡頭》中，眾海盜王聚集商議的秘密基地叫什麼？',
+       o:['海盜王廷（Pirate Court）','加勒比秘港（Secret Caribbean Port）','破船城（Shipwreck Cove）','幽靈海灣（Ghost Bay）'],a:2},
+      {q:'【彩蛋角色】神鬼奇航中，真實的搖滾巨星基思·理查茲（Keith Richards）客串出演，他扮演的是什麼角色？',
+       o:['海盜王議會的老成員','傑克船長的父親帝格船長（Captain Teague）','大衛·瓊斯的前副手','伊莉莎白父親的老友'],a:1}
+    ]
+  }
+};
+
+// ===== STATE =====
+let mode='', qs=[], idx=0, score=0, correct=0, streak=0, bestStreak=0;
+let timer=null, tLeft=15, done=false;
+let history=[];
+
+// ===== HELPERS =====
+function go(s){ document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active')); document.getElementById('screen-'+s).classList.add('active'); if(s==='menu')refreshBest(); }
+function getBest(m){ return parseInt(localStorage.getItem('qbest_'+m)||'0'); }
+function setBest(m,v){ const c=getBest(m); if(v>c){localStorage.setItem('qbest_'+m,v);return true;} return false; }
+function refreshBest(){
+  ['gang','pirate','gang-adv','pirate-adv'].forEach(m=>{
+    const v=getBest(m);
+    const el=document.getElementById('best-'+m);
+    if(el) el.textContent=v>0?v+' 分':'尚未挑戰';
+  });
+}
+
+// ===== STARS =====
+(function(){
+  const c=document.getElementById('stars');
+  for(let i=0;i<80;i++){
+    const s=document.createElement('div'); s.className='star';
+    const sz=Math.random()*3+1;
+    s.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:${Math.random()*100}%;animation-delay:${Math.random()*3}s;animation-duration:${2+Math.random()*2.5}s`;
+    c.appendChild(s);
+  }
+})();
+
+// ===== QUIZ =====
+function startQuiz(m){
+  mode=m; idx=0; score=0; correct=0; streak=0; bestStreak=0; history=[];
+  const lbl=document.getElementById('qLabel');
+  if(m==='all'){
+    const gq=DATA.gang.questions.map(q=>({...q,_m:'gang'}));
+    const pq=DATA.pirate.questions.map(q=>({...q,_m:'pirate'}));
+    qs=[...gq,...pq].sort(()=>Math.random()-.5);
+    lbl.textContent='混合挑戰'; lbl.className='q-label lall';
+  } else if(m==='adv-all'){
+    const gq=ADVDATA.gang.questions.map(q=>({...q,_m:'gang-adv'}));
+    const pq=ADVDATA.pirate.questions.map(q=>({...q,_m:'pirate-adv'}));
+    qs=[...gq,...pq].sort(()=>Math.random()-.5);
+    lbl.textContent='進階混合'; lbl.className='q-label ladv';
+  } else if(m==='gang-adv'||m==='pirate-adv'){
+    const src=m==='gang-adv'?ADVDATA.gang:ADVDATA.pirate;
+    qs=[...src.questions].sort(()=>Math.random()-.5);
+    lbl.textContent=src.label; lbl.className='q-label '+src.cls;
+  } else {
+    qs=[...DATA[m].questions].sort(()=>Math.random()-.5);
+    lbl.textContent=DATA[m].label; lbl.className='q-label '+DATA[m].cls;
+  }
+  go('quiz'); render();
+}
+
+function render(){
+  if(idx>=qs.length){endQuiz();return;}
+  const q=qs[idx]; done=false;
+  document.getElementById('pFill').style.width=(idx/qs.length*100)+'%';
+  document.getElementById('qNum').textContent=`第 ${idx+1} 題，共 ${qs.length} 題`;
+  document.getElementById('qScore').textContent=score;
+  document.getElementById('qText').textContent=q.q;
+  if((mode==='all'||mode==='adv-all')&&q._m){
+    const lbl=document.getElementById('qLabel');
+    const src=q._m==='gang'?DATA.gang:q._m==='pirate'?DATA.pirate:q._m==='gang-adv'?ADVDATA.gang:ADVDATA.pirate;
+    lbl.textContent=src.label; lbl.className='q-label '+src.cls;
+  }
+  const grid=document.getElementById('aGrid'); grid.innerHTML='';
+  ['A','B','C','D'].forEach((lt,i)=>{
+    const b=document.createElement('button'); b.className='ans-btn anim';
+    b.style.animationDelay=(i*.07)+'s';
+    b.innerHTML=`<span class="ans-letter">${lt}</span>${q.o[i]}`;
+    b.onclick=()=>pick(i,b);
+    grid.appendChild(b);
+  });
+  updateStreak(); startTimer();
+}
+
+function startTimer(){
+  clearInterval(timer); tLeft=15; tickTimer();
+  timer=setInterval(()=>{tLeft--;tickTimer();if(tLeft<=0){clearInterval(timer);if(!done)timeout();}},1000);
+}
+function tickTimer(){
+  const circ=2*Math.PI*32; // r=32
+  const frac=tLeft/15;
+  const prog=document.getElementById('tProg');
+  prog.style.strokeDashoffset=circ*(1-frac);
+  document.getElementById('tNum').textContent=tLeft;
+  const col=tLeft>10?'#2ecc71':tLeft>5?'#FFD700':'#e74c3c';
+  prog.style.stroke=col;
+  document.getElementById('tNum').style.color=col;
+}
+
+function pick(i,btn){
+  if(done)return; done=true; clearInterval(timer);
+  const q=qs[idx]; const ok=i===q.a;
+  document.querySelectorAll('.ans-btn').forEach(b=>b.classList.add('disabled'));
+  if(ok){
+    btn.classList.add('correct');
+    streak++; bestStreak=Math.max(bestStreak,streak);
+    const pts=100+tLeft*5+(streak>1?(streak-1)*20:0);
+    score+=pts; correct++;
+    history.push({q:q.q,chosen:q.o[i],correct:q.o[q.a],ok:true});
+    showToast('✅ 正確！+'+pts+' 分',true);
+    spawnPts(pts,btn);
+  } else {
+    btn.classList.add('wrong');
+    document.querySelectorAll('.ans-btn')[q.a].classList.add('correct');
+    streak=0;
+    history.push({q:q.q,chosen:q.o[i],correct:q.o[q.a],ok:false});
+    showToast('❌ 答錯了！',false);
+    document.getElementById('aGrid').classList.add('shake');
+    setTimeout(()=>document.getElementById('aGrid').classList.remove('shake'),500);
+  }
+  document.getElementById('qScore').textContent=score;
+  updateStreak();
+  setTimeout(()=>{idx++;render();},1500);
+}
+
+function timeout(){
+  done=true;
+  const q=qs[idx];
+  document.querySelectorAll('.ans-btn').forEach(b=>b.classList.add('disabled'));
+  document.querySelectorAll('.ans-btn')[q.a].classList.add('correct');
+  history.push({q:q.q,chosen:'（未作答）',correct:q.o[q.a],ok:false});
+  streak=0; updateStreak();
+  showToast('⏰ 時間到！',false);
+  setTimeout(()=>{idx++;render();},1500);
+}
+
+function updateStreak(){
+  const el=document.getElementById('streakBar');
+  el.textContent=streak>=2?`🔥 連答 ${streak} 題！+${(streak-1)*20} 連擊加成`:'';
+  el.className='streak-bar'+(streak>=2?' streak-on':'');
+}
+
+// ===== END =====
+function endQuiz(){
+  clearInterval(timer);
+  const total=qs.length, acc=Math.round(correct/total*100);
+  let trophy,title,msg;
+  if(acc===100){trophy='🏆';title='完美！滿分達成！';msg='太厲害了！你對這部電影瞭若指掌，無懈可擊！';}
+  else if(acc>=80){trophy='🥇';title='優秀！';msg='你對電影的了解相當深入，只差一點就滿分，繼續加油！';}
+  else if(acc>=60){trophy='🥈';title='不錯！';msg='不錯的成績！再去複習幾個細節，下次一定更完美。';}
+  else if(acc>=40){trophy='🥉';title='還有進步空間';msg='可以再去看一遍電影，細節藏在每個鏡頭裡！';}
+  else{trophy='😅';title='需要加油！';msg='沒關係！去看看預告片和電影，再來挑戰！';}
+  document.getElementById('rTrophy').textContent=trophy;
+  document.getElementById('rTitle').textContent=title;
+  document.getElementById('rScore').textContent=score+' 分';
+  document.getElementById('sCorrect').textContent=correct+'/'+total;
+  document.getElementById('sAcc').textContent=acc+'%';
+  document.getElementById('sBest').textContent=bestStreak+'連';
+  document.getElementById('rMsg').textContent=msg;
+  const isNew=setBest(mode,score);
+  document.getElementById('newRec').style.display=isNew?'inline-block':'none';
+  if(acc>=80)confetti();
+  go('results');
+}
+
+function replayQuiz(){ startQuiz(mode); }
+
+function showReview(){
+  const list=document.getElementById('reviewList'); list.innerHTML='';
+  history.forEach((h,i)=>{
+    const d=document.createElement('div');
+    d.className='review-item '+(h.ok?'rev-correct':'rev-wrong');
+    d.innerHTML=`<div class="rev-q">${i+1}. ${h.q}</div>
+      <div class="rev-a">
+        你的答案：<span class="${h.ok?'ok':'bad'}">${h.chosen}</span>
+        ${!h.ok?` ／ 正確答案：<span class="ok">${h.correct}</span>`:''}
+      </div>`;
+    list.appendChild(d);
+  });
+  go('review');
+}
+
+// ===== TOAST =====
+function showToast(msg,ok){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.className='toast '+(ok?'toast-ok':'toast-bad')+' show';
+  setTimeout(()=>t.classList.remove('show'),1200);
+}
+
+// ===== SCORE POPUP =====
+function spawnPts(pts,btn){
+  const r=btn.getBoundingClientRect();
+  const p=document.createElement('div'); p.className='score-pop';
+  p.textContent='+'+pts; p.style.left=r.left+r.width/2+'px'; p.style.top=r.top+'px';
+  document.body.appendChild(p); setTimeout(()=>p.remove(),1500);
+}
+
+// ===== CONFETTI =====
+function confetti(){
+  const cols=['#FFD700','#c0392b','#2ecc71','#3498db','#e74c3c','#f39c12','#9b59b6'];
+  for(let i=0;i<70;i++){
+    setTimeout(()=>{
+      const c=document.createElement('div'); c.className='conf';
+      const sz=5+Math.random()*10;
+      c.style.cssText=`left:${Math.random()*100}vw;top:-15px;width:${sz}px;height:${sz}px;background:${cols[Math.floor(Math.random()*cols.length)]};--d:${2+Math.random()*2}s`;
+      document.body.appendChild(c); setTimeout(()=>c.remove(),4500);
+    },i*40);
+  }
+}
+
+// ===== INIT =====
+refreshBest();
+</script>
+</body>
+</html>
