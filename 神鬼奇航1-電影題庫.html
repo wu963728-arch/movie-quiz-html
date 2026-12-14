@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>神鬼奇航1：鬼盜船魔咒｜電影活動題庫（帶領者工具）</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --paper:#fbf6ea; --paper2:#f3ebd8; --ink:#2a2520; --ink2:#5a5247;
+  --navy:#1f3a5f; --navy2:#2e567f; --gold:#b8860b; --gold2:#d4a017;
+  --line:#e0d4b8;
+  --warm:#2e8b57; --warmbg:#e6f3ea;
+  --sum:#1f3a5f; --sumbg:#e4ecf5;
+  --disc:#7a3f9d; --discbg:#f0e6f6;
+}
+body{font-family:'Microsoft JhengHei','PingFang TC','Noto Sans TC',sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:900px;margin:0 auto;padding:1.2rem 1rem 4rem}
+
+/* Header */
+header{text-align:center;padding:1.5rem 1rem;border-bottom:3px double var(--gold);margin-bottom:1.2rem}
+.h-emoji{font-size:2.4rem}
+h1{font-size:clamp(1.4rem,4vw,2rem);color:var(--navy);font-weight:900;margin:.3rem 0 .2rem}
+.subtitle{font-size:.95rem;color:var(--ink2)}
+.meta{font-size:.82rem;color:var(--gold);margin-top:.4rem;letter-spacing:.05em}
+
+/* Guide */
+.guide{background:var(--paper2);border:1px solid var(--line);border-radius:14px;padding:1.2rem 1.3rem;margin-bottom:1.3rem}
+.guide h2{font-size:1.05rem;color:var(--navy);margin-bottom:.7rem;display:flex;align-items:center;gap:.4rem}
+.guide-grid{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-bottom:.9rem}
+@media(max-width:620px){.guide-grid{grid-template-columns:1fr}}
+.guide-box{background:#fff;border-radius:10px;padding:.9rem 1rem;border-left:4px solid}
+.gb-warm{border-color:var(--warm)}
+.gb-sum{border-color:var(--sum)}
+.guide-box h3{font-size:.95rem;margin-bottom:.35rem}
+.gb-warm h3{color:var(--warm)}
+.gb-sum h3{color:var(--sum)}
+.guide-box p{font-size:.85rem;color:var(--ink2);line-height:1.65}
+.levels-legend{font-size:.83rem;color:var(--ink2);line-height:1.9}
+.levels-legend b{color:var(--navy)}
+
+/* Controls */
+.controls{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin-bottom:1rem}
+.ctrl-btn{padding:.55rem 1.2rem;border-radius:50px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);font-family:inherit;font-size:.88rem;font-weight:700;cursor:pointer;transition:all .2s}
+.ctrl-btn:hover{background:var(--navy);color:#fff}
+
+/* Tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-bottom:1.3rem}
+.tab{padding:.6rem 1.1rem;border-radius:10px;border:2px solid var(--line);background:#fff;color:var(--ink2);font-family:inherit;font-size:.92rem;font-weight:800;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:.4rem}
+.tab .dot{width:11px;height:11px;border-radius:50%}
+.tab:hover{border-color:var(--gold)}
+.tab.active{color:#fff;border-color:transparent}
+.tab[data-lv="easy"].active{background:#43a047}
+.tab[data-lv="beginner"].active{background:#1e88e5}
+.tab[data-lv="basic"].active{background:#8e6d1a}
+.tab[data-lv="advanced"].active{background:#e07b16}
+.tab[data-lv="hard"].active{background:#c0392b}
+
+/* Level intro */
+.lv-intro{background:var(--paper2);border-radius:10px;padding:.8rem 1.1rem;margin-bottom:1rem;font-size:.9rem;color:var(--ink2);border:1px dashed var(--line)}
+.lv-intro b{color:var(--navy)}
+
+/* Questions */
+.q-item{background:#fff;border:1px solid var(--line);border-radius:12px;padding:1rem 1.2rem;margin-bottom:.85rem;transition:box-shadow .2s}
+.q-item:hover{box-shadow:0 4px 14px rgba(31,58,95,.08)}
+.q-top{display:flex;align-items:flex-start;gap:.7rem}
+.q-no{flex-shrink:0;width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;font-size:.9rem;display:flex;align-items:center;justify-content:center}
+.q-body{flex:1}
+.q-tags{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.4rem}
+.tag{font-size:.72rem;font-weight:800;padding:.15rem .6rem;border-radius:20px}
+.tag-warm{background:var(--warmbg);color:var(--warm)}
+.tag-sum{background:var(--sumbg);color:var(--sum)}
+.tag-disc{background:var(--discbg);color:var(--disc)}
+.q-text{font-size:1.08rem;font-weight:600;color:var(--ink);line-height:1.55}
+.reveal-btn{margin-top:.6rem;padding:.4rem 1rem;border-radius:8px;border:1.5px solid var(--gold);background:#fff;color:var(--gold);font-family:inherit;font-size:.83rem;font-weight:700;cursor:pointer;transition:all .2s}
+.reveal-btn:hover{background:var(--gold);color:#fff}
+.answer{margin-top:.7rem;padding:.75rem 1rem;background:var(--paper2);border-radius:9px;border-left:4px solid var(--gold);display:none}
+.answer.show{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(-4px)}to{opacity:1}}
+.answer .a-label{font-size:.75rem;font-weight:800;color:var(--gold);letter-spacing:.05em}
+.answer .a-text{font-size:1rem;color:var(--ink);font-weight:600;margin-top:.15rem}
+.answer .a-note{font-size:.85rem;color:var(--ink2);margin-top:.5rem;line-height:1.6;padding-top:.5rem;border-top:1px dashed var(--line)}
+.answer .a-note::before{content:'🧭 引導：';font-weight:800;color:var(--navy)}
+
+footer{text-align:center;margin-top:2rem;padding-top:1.2rem;border-top:1px solid var(--line);font-size:.8rem;color:var(--ink2);line-height:1.8}
+
+/* Print */
+@media print{
+  body{background:#fff}
+  .controls,.tabs,.reveal-btn{display:none!important}
+  .lv-section{display:block!important;page-break-before:always}
+  .lv-section:first-of-type{page-break-before:avoid}
+  .answer{display:block!important}
+  .q-item{box-shadow:none;break-inside:avoid}
+  .guide{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="h-emoji">☠️🧭</div>
+  <h1>神鬼奇航1：鬼盜船魔咒</h1>
+  <div class="subtitle">電影活動題庫 ‧ 帶領者專用工具</div>
+  <div class="meta">100 題 ‧ 五級難度 ‧ 暖身 × 總結</div>
+</header>
+
+<div class="guide">
+  <h2>📋 使用說明</h2>
+  <div class="guide-grid">
+    <div class="guide-box gb-warm">
+      <h3>🌱 暖身（看電影前）</h3>
+      <p>建議挑選<b>「簡單／初階」</b>及標示 <b>暖身</b> 的題目。目的是喚起舊經驗、引起好奇、認識「海盜、大海、寶藏」等基本概念，讓病人帶著興趣進入電影。多用鼓勵、無壓力的問法，答對即給予肯定。</p>
+    </div>
+    <div class="guide-box gb-sum">
+      <h3>🎬 總結（看電影後）</h3>
+      <p>建議使用<b>「基礎／進階／困難」</b>及標示 <b>總結</b> 的題目。依病人能力調整，用來回顧劇情、訓練記憶與理解，並以 <b>討論</b> 題延伸情感分享與反思。</p>
+    </div>
+  </div>
+  <div class="levels-legend">
+    <b>五級難度對應認知層次：</b><br>
+    🟢 <b>簡單</b>＝辨識／定向（建立信心） ‧ 🔵 <b>初階</b>＝單一事實回憶 ‧ 🟡 <b>基礎</b>＝劇情理解 ‧ 🟠 <b>進階</b>＝因果與關係推理 ‧ 🔴 <b>困難</b>＝細節／象徵／反思討論
+  </div>
+</div>
+
+<div class="controls">
+  <button class="ctrl-btn" onclick="revealAll(true)">👁 展開全部答案</button>
+  <button class="ctrl-btn" onclick="revealAll(false)">🙈 收合全部答案</button>
+  <button class="ctrl-btn" onclick="window.print()">🖨 列印 / 存成 PDF</button>
+</div>
+
+<div class="tabs" id="tabs"></div>
+<div id="content"></div>
+
+<footer>
+  《神鬼奇航：鬼盜船魔咒》(Pirates of the Caribbean: The Curse of the Black Pearl, 2003)<br>
+  本題庫為帶領認知／團體活動設計，標示 🟢🔵🟡🟠🔴 代表難度，🌱 暖身可於觀影前使用、🎬 總結於觀影後使用、💬 為開放討論題。
+</footer>
+
+</div>
+
+<script>
+const LEVELS=[
+  {id:'easy',name:'簡單',emoji:'🟢',dot:'#43a047',intro:'最基礎的辨識與定向題，選項就在題目裡。適合建立信心、團體齊聲回答，暖身破冰最好用。'},
+  {id:'beginner',name:'初階',emoji:'🔵',dot:'#1e88e5',intro:'單一事實的記憶回想（人名、船名、物品）。多為觀影後的基本回憶，答案簡短明確。'},
+  {id:'basic',name:'基礎',emoji:'🟡',dot:'#8e6d1a',intro:'劇情理解題：誰做了什麼、為什麼。訓練對故事脈絡的掌握。'},
+  {id:'advanced',name:'進階',emoji:'🟠',dot:'#e07b16',intro:'因果推理與人物關係。需要連結劇情、推敲動機，適合能力較佳者。'},
+  {id:'hard',name:'困難',emoji:'🔴',dot:'#c0392b',intro:'細節、台詞、象徵與開放反思。可引發深入討論與情感分享，不強求標準答案。'},
+];
+
+const TAG={warm:['🌱 暖身','tag-warm'],sum:['🎬 總結','tag-sum'],disc:['💬 討論','tag-disc']};
+
+const BANK={
+easy:[
+ {t:['warm'],q:'這部電影的主角，是「海盜」還是「太空人」？',a:'海盜'},
+ {t:['warm'],q:'海盜主要在哪裡活動？陸地、海上、還是天空？',a:'海上'},
+ {t:['warm'],q:'傑克·史派羅是男人還是女人？',a:'男人'},
+ {t:['warm'],q:'海盜乘坐什麼交通工具出海？汽車、帆船、還是飛機？',a:'帆船'},
+ {t:['warm'],q:'海盜旗（骷髏旗）通常是什麼顏色？',a:'黑色'},
+ {t:['warm'],q:'這個故事發生在海邊，還是沙漠？',a:'海邊'},
+ {t:['warm'],q:'傑克·史派羅的職業是什麼？',a:'（海盜）船長'},
+ {t:['warm'],q:'寶藏箱裡裝的通常是石頭，還是金幣？',a:'金幣／黃金'},
+ {t:['warm'],q:'海盜船是靠引擎，還是靠「風」推動前進？',a:'風（風帆）'},
+ {t:['warm'],q:'海盜打鬥時用的是「劍」，還是「雷射槍」？',a:'劍（刀劍）'},
+ {t:['warm'],q:'電影裡的大海，大致是什麼顏色？',a:'藍色'},
+ {t:['warm'],q:'海盜最愛尋找的是「寶藏」，還是「作業」？',a:'寶藏'},
+ {t:['warm'],q:'月亮通常在白天出現，還是晚上出現？',a:'晚上（本片詛咒和月光有關）'},
+ {t:['sum'],q:'傑克船長頭上戴著什麼？',a:'帽子（海盜三角帽）'},
+ {t:['sum'],q:'傑克船長臉上，有沒有留鬍子？',a:'有'},
+ {t:['sum'],q:'傑克船長走路，穩不穩？像不像喝醉酒的樣子？',a:'搖搖晃晃，像喝醉一樣'},
+ {t:['sum'],q:'傑克船長最喜歡喝的飲料是什麼？',a:'蘭姆酒（酒）'},
+ {t:['sum'],q:'「黑珍珠號」是一個人的名字，還是一艘船的名字？',a:'一艘船的名字'},
+ {t:['sum'],q:'伊莉莎白，是男生還是女生的名字？',a:'女生'},
+ {t:['warm'],q:'電影裡的海盜，大多是善良乖巧，還是兇猛冒險？',a:'兇猛、愛冒險（但也很有魅力）'},
+],
+beginner:[
+ {t:['sum'],q:'男主角海盜船長的全名叫什麼？',a:'傑克·史派羅（Jack Sparrow）'},
+ {t:['sum'],q:'傑克船長最想奪回哪一艘船？',a:'黑珍珠號'},
+ {t:['sum'],q:'威爾·透納平常在鎮上的工作是什麼？',a:'鐵匠（打鐵、做劍）'},
+ {t:['sum'],q:'女主角的名字叫什麼？',a:'伊莉莎白（史旺）'},
+ {t:['sum'],q:'奪走黑珍珠號、當上船長的反派叫什麼名字？',a:'巴博沙船長'},
+ {t:['sum'],q:'伊莉莎白的爸爸擔任什麼職位？',a:'總督'},
+ {t:['sum'],q:'傑克船長的羅盤有個奇怪的地方，它不指向哪個方向？',a:'不指向「北方」'},
+ {t:['sum'],q:'海盜們上岸尋歡、招募船員的港口小鎮叫什麼？',a:'托圖加（Tortuga）'},
+ {t:['sum'],q:'被詛咒的黃金，是哪個古文明留下的寶藏？',a:'阿茲特克'},
+ {t:['sum'],q:'伊莉莎白小時候，從落水的男孩身上拿走了什麼東西？',a:'一枚金幣（阿茲特克金牌）'},
+ {t:['sum'],q:'想娶伊莉莎白的那位海軍軍官，是什麼軍階？',a:'准將（諾靈頓）'},
+ {t:['sum'],q:'傑克船長的手臂上，被烙印了哪一個英文字母？',a:'P（代表海盜 Pirate）'},
+ {t:['sum'],q:'巴博沙船長身邊養了一隻什麼小動物？',a:'猴子'},
+ {t:['sum'],q:'故事主要發生在哪個英國殖民地港口？',a:'皇家港（Port Royal）'},
+ {t:['sum'],q:'傑克船長第一次登場時，他腳下的小船發生了什麼事？',a:'正在慢慢下沉'},
+ {t:['sum'],q:'月光一照到巴博沙的船員，他們會變成什麼模樣？',a:'骷髏（白骨骷髏）'},
+ {t:['sum'],q:'要解除詛咒，除了歸還黃金，還必須付出什麼？',a:'血（鮮血）'},
+ {t:['sum'],q:'威爾·透納的父親，綽號叫什麼？',a:'皮靴帶比爾（Bootstrap Bill）'},
+ {t:['sum'],q:'傑克船長到皇家港的第一天，就跳海救了快溺水的誰？',a:'伊莉莎白'},
+ {t:['sum'],q:'電影結尾，傑克差點被處以什麼刑罰？',a:'絞刑（被吊死）'},
+],
+basic:[
+ {t:['sum'],q:'為什麼巴博沙的船員被稱為「不死」的海盜？',a:'他們受到詛咒，無法正常死亡，月光下會變成骷髏。'},
+ {t:['sum'],q:'黑珍珠號攻擊皇家港的那一晚，海盜們到底在找什麼？',a:'最後一枚金幣，以及持有它的伊莉莎白。'},
+ {t:['sum'],q:'伊莉莎白被海盜抓走時，報了什麼姓氏來保護自己？',a:'透納（Turner）。'},
+ {t:['sum'],q:'威爾為什麼要幫傑克逃出監獄？',a:'為了救被海盜抓走的伊莉莎白。'},
+ {t:['sum'],q:'傑克和威爾偷了哪一艘船去追黑珍珠號？',a:'攔截者號（Interceptor）。'},
+ {t:['sum'],q:'受詛咒之後，巴博沙的船員失去了什麼能力？',a:'感覺——吃不出味道、感受不到冷暖與觸碰，無法享受任何東西。'},
+ {t:['sum'],q:'巴博沙原本以為，解除詛咒需要「誰」的血？',a:'伊莉莎白的血（他認錯人了）。'},
+ {t:['sum'],q:'真正能解除詛咒的，其實是誰的血？',a:'威爾·透納的血。'},
+ {t:['sum'],q:'為什麼威爾的血能解除詛咒？',a:'因為他是原始船員「皮靴帶比爾」的兒子，身上流著那份血。'},
+ {t:['sum'],q:'傑克當初為什麼會失去黑珍珠號？',a:'被巴博沙發動叛變（兵變）奪走。'},
+ {t:['sum'],q:'傑克和伊莉莎白被困荒島時，她做了什麼事讓傑克很生氣？',a:'把島上的蘭姆酒全部燒掉。'},
+ {t:['sum'],q:'伊莉莎白燒掉蘭姆酒的真正目的是什麼？',a:'製造大量濃煙當作信號，讓海軍看見、來救他們。'},
+ {t:['sum'],q:'傑克隨身的那把手槍，為什麼十年來只留著一顆子彈？',a:'要留給背叛他的巴博沙。'},
+ {t:['sum'],q:'電影最後，傑克是在什麼時機開槍打巴博沙？',a:'就在詛咒剛解除、巴博沙變回「會流血的凡人」那一刻。'},
+ {t:['sum'],q:'威爾用什麼方法，救下差點被絞死的傑克？',a:'丟出長劍卡住絞刑台的機關，爭取時間並與海軍周旋。'},
+ {t:['sum'],q:'傑克那個「不指北」的羅盤，其實會指向什麼？',a:'指向持有者「心中最渴望的東西」。'},
+ {t:['sum'],q:'海盜之間說的「parley（談判）」，是什麼規矩？',a:'可要求跟對方船長談判，談判期間不得傷害提出者。'},
+ {t:['sum'],q:'吉布斯（Gibbs）在片中是什麼角色？',a:'傑克的老夥伴／得力助手，幫忙在托圖加招募船員。'},
+ {t:['sum'],q:'巴博沙拼命想解除詛咒，最主要的原因是什麼？',a:'他想重新「感受」——吃喝、觸摸、享受，恢復成正常人。'},
+ {t:['sum'],q:'片頭與片尾都出現的那首海盜歌，唱的是什麼主題？',a:'海盜的生活（喝酒作樂、自由自在的海盜人生）。'},
+],
+advanced:[
+ {t:['sum'],q:'為什麼伊莉莎白一開始要隱瞞金幣的事？',a:'金幣是她小時候偷拿的，她怕被發現，也擔心連累那個男孩（威爾）。'},
+ {t:['sum'],q:'傑克好心救了伊莉莎白，為什麼反而被逮捕？',a:'他被發現手臂上的「P」烙印，認出是通緝中的海盜。'},
+ {t:['sum'],q:'威爾一直不願承認自己與海盜有關，這反映他什麼心理？',a:'他排斥海盜身分、想當個正直的人，卻不知自己其實是海盜之子。'},
+ {t:['sum'],q:'諾靈頓准將和威爾都喜歡伊莉莎白，形成什麼樣的關係？',a:'三角關係；最後伊莉莎白選擇了威爾。'},
+ {t:['sum'],q:'巴博沙把傑克丟在荒島、只給一顆子彈，這安排有什麼諷刺？',a:'是要逼他絕望自盡；傑克卻把那顆子彈留了十年，準備復仇。'},
+ {t:['disc'],q:'詛咒讓海盜「什麼都感覺不到」，這對「擁有堆積如山的財寶」是多大的諷刺？',a:'金銀再多也無法享用，財富對他們變得毫無意義——這正是詛咒最痛苦之處。'},
+ {t:['sum'],q:'傑克一再脫困，靠的多半是什麼本事，而不是武力？',a:'靠機智、談判、耍詐與一張嘴（計謀）。'},
+ {t:['sum'],q:'巴博沙為什麼會抓錯「有血的人」？',a:'伊莉莎白當年冒用「透納」的姓，又持有金幣，因此被誤認成血脈後代。'},
+ {t:['sum'],q:'結尾傑克選擇保命逃走、不戀戰，符合他什麼性格？',a:'務實、滑頭，永遠把自己和黑珍珠號擺第一。'},
+ {t:['disc'],q:'威爾最後喊出「我是海盜」，代表他什麼轉變？',a:'他接受了真實的自己，為了救人願意賭上名譽與性命。'},
+ {t:['sum'],q:'傑克和巴博沙之間最根本的恩怨是什麼？',a:'巴博沙當年叛變，奪走了傑克的黑珍珠號。'},
+ {t:['disc'],q:'為什麼說「月光」是這部電影很關鍵的元素？',a:'只有在月光下，海盜才會現出骷髏真身——詛咒因月光而「現形」。'},
+ {t:['disc'],q:'伊莉莎白從嬌弱千金，到敢燒酒、持劍反抗，顯示她什麼成長？',a:'變得勇敢、獨立、有行動力，不再只是被保護的對象。'},
+ {t:['disc'],q:'傑克這個角色最大的魅力，常被認為是什麼？',a:'亦正亦邪、難以預測，又幽默又聰明。'},
+ {t:['disc'],q:'海軍（諾靈頓）和海盜（傑克），各自代表哪兩種對立的價值？',a:'秩序、規矩 vs. 自由、冒險。'},
+ {t:['disc'],q:'巴博沙的船員搶了黃金，為什麼反而落得「生不如死」？',a:'貪婪招來詛咒，讓他們永遠無法安息、無法享受——貪得無厭的代價。'},
+ {t:['disc'],q:'傑克願意回頭救伊莉莎白、幫威爾，顯示他並非全然自私，為什麼？',a:'他有自己的一套義氣與底線，關鍵時刻仍會仗義相助。'},
+ {t:['sum'],q:'「亡者之島」有什麼特別之處，只有什麼人找得到？',a:'只有「已經知道它在哪裡」的人才找得到，否則永遠找不到。'},
+ {t:['disc'],q:'這部片把海盜拍得既危險又迷人，這種手法有什麼效果？',a:'讓反派和主角都充滿魅力，觀眾對海盜又怕又愛，更投入劇情。'},
+ {t:['disc'],q:'如果當年伊莉莎白沒有拿走那枚金幣，故事會變得怎樣？',a:'海盜可能早就湊齊金幣、解除詛咒，整個故事也就不會發生。（開放討論）'},
+],
+hard:[
+ {t:['disc'],q:'傑克登場時，踩著正在下沉的小船、優雅地踏上碼頭。這一幕凸顯他什麼特質？',a:'狼狽中仍帥氣從容，總能靠運氣和姿態化險為夷。（開放討論）'},
+ {t:['sum'],q:'這個詛咒，需要集滿多少枚阿茲特克金幣才能解除？',a:'882 枚。'},
+ {t:['sum'],q:'巴博沙那隻猴子，叫什麼名字？',a:'也叫「傑克」（和傑克船長同名，是個玩笑）。'},
+ {t:['sum'],q:'傑克手臂上的「P」烙印，是哪個勢力造成的？',a:'東印度公司（因他當海盜而烙印 Pirate 的 P）。'},
+ {t:['disc'],q:'傑克名言：「這是你這輩子唯一一次『差一點』抓到傑克船長的日子。」透露他什麼心態？',a:'極度自信又愛現，連失敗都能講成光榮。（開放討論）'},
+ {t:['sum'],q:'為什麼全世界「只有威爾」能解除這個詛咒？',a:'皮靴帶比爾已被沉入海底，威爾是他在世上僅存的直系血脈。'},
+ {t:['sum'],q:'威爾的父親「皮靴帶比爾」後來的下場是什麼？',a:'因反對叛變，被綁上大砲沉入海底。'},
+ {t:['disc'],q:'傑克的羅盤「不指北、而指向渴望」，這設定有什麼象徵意義？',a:'象徵人真正要尋找的，往往不是方向，而是內心最深的渴望。（開放討論）'},
+ {t:['sum'],q:'台灣片名叫「神鬼奇航」，但第一集真正的副標題是什麼？',a:'鬼盜船魔咒（The Curse of the Black Pearl）。'},
+ {t:['sum'],q:'伊莉莎白能機智地用「parley」替自己爭取時間，顯示她平時具備什麼？',a:'她熟讀海盜故事、懂海盜的規矩（從小就對海盜很著迷）。'},
+ {t:['disc'],q:'巴博沙咬著蘋果、卻嚐不到味道的畫面反覆出現，代表什麼？',a:'代表他對「重新感受」那份近乎飢渴的渴望，也是詛咒之苦的具體化。（開放討論）'},
+ {t:['disc'],q:'片中的「黃金」除了代表財富，還帶有什麼負面意涵？',a:'貪婪與詛咒——得到它的人反而被它所害。（開放討論）'},
+ {t:['disc'],q:'傑克明明是海盜，觀眾卻忍不住替他加油。這種角色在戲劇上叫什麼？',a:'反英雄（anti-hero）／惹人喜愛的壞蛋。（開放討論）'},
+ {t:['disc'],q:'結尾傑克重新站上黑珍珠號甲板、下令啟航，象徵著什麼？',a:'他奪回了自由與身分，一段新的冒險正要開始。（開放討論）'},
+ {t:['sum'],q:'威爾和傑克第一次在鐵匠鋪比劍，其實誰的劍術基礎更扎實？',a:'威爾——他天天苦練；傑克則多靠招數和耍賴取勝。'},
+ {t:['disc'],q:'看完電影，你覺得「自由」對傑克船長來說是什麼？',a:'開放討論——海闊天空、不受束縛；黑珍珠號就是他自由的象徵。'},
+ {t:['disc'],q:'片中「好人」與「海盜」的界線其實有點模糊，你能舉個例子嗎？',a:'開放討論——例如海軍死板、海盜反而講義氣；威爾也從鐵匠變成了海盜。'},
+ {t:['disc'],q:'如果你是伊莉莎白，被海盜抓上船時，你會怎麼做？',a:'開放討論——鼓勵病人表達情緒與想法，暖身或反思皆可用。'},
+ {t:['disc'],q:'整部電影裡，最讓你印象深刻的一個畫面是什麼？為什麼？',a:'開放討論——適合作為觀影後的回顧與分享。'},
+ {t:['disc'],q:'看完這部電影後，你會不會想當一次海盜去冒險？為什麼？',a:'開放討論——延伸情感分享，收尾時帶出每個人的嚮往與想法。'},
+],
+};
+
+// Build tabs
+const tabsEl=document.getElementById('tabs');
+LEVELS.forEach((lv,i)=>{
+  const b=document.createElement('button');
+  b.className='tab'+(i===0?' active':''); b.dataset.lv=lv.id;
+  b.innerHTML=`<span class="dot" style="background:${lv.dot}"></span>${lv.emoji} ${lv.name}（${BANK[lv.id].length}）`;
+  b.onclick=()=>switchLevel(lv.id);
+  tabsEl.appendChild(b);
+});
+
+const contentEl=document.getElementById('content');
+
+function render(){
+  contentEl.innerHTML='';
+  LEVELS.forEach((lv,li)=>{
+    const sec=document.createElement('div');
+    sec.className='lv-section'; sec.dataset.lv=lv.id;
+    sec.style.display=li===0?'block':'none';
+    let html=`<div class="lv-intro"><b>${lv.emoji} ${lv.name}</b>　${lv.intro}</div>`;
+    BANK[lv.id].forEach((item,i)=>{
+      const tags=item.t.map(k=>`<span class="tag ${TAG[k][1]}">${TAG[k][0]}</span>`).join('');
+      const note=item.note?`<div class="a-note">${item.note}</div>`:'';
+      html+=`
+      <div class="q-item">
+        <div class="q-top">
+          <div class="q-no">${i+1}</div>
+          <div class="q-body">
+            <div class="q-tags">${tags}</div>
+            <div class="q-text">${item.q}</div>
+            <button class="reveal-btn" onclick="toggle(this)">💡 看答案</button>
+            <div class="answer">
+              <span class="a-label">參考答案</span>
+              <div class="a-text">${item.a}</div>
+              ${note}
+            </div>
+          </div>
+        </div>
+      </div>`;
+    });
+    sec.innerHTML=html;
+    contentEl.appendChild(sec);
+  });
+}
+
+function switchLevel(id){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.dataset.lv===id));
+  document.querySelectorAll('.lv-section').forEach(s=>s.style.display=s.dataset.lv===id?'block':'none');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function toggle(btn){
+  const ans=btn.nextElementSibling;
+  const open=ans.classList.toggle('show');
+  btn.textContent=open?'🔽 收合答案':'💡 看答案';
+}
+
+function revealAll(show){
+  document.querySelectorAll('.answer').forEach(a=>a.classList.toggle('show',show));
+  document.querySelectorAll('.reveal-btn').forEach(b=>b.textContent=show?'🔽 收合答案':'💡 看答案');
+}
+
+render();
+</script>
+</body>
+</html>
