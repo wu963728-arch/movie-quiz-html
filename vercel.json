@@ -1,6 +1,7 @@
 {
   "rewrites": [
     { "source": "/", "destination": "/電影快問快答.html" },
-    { "source": "/pirates", "destination": "/神鬼奇航1-電影題庫.html" }
+    { "source": "/pirates", "destination": "/神鬼奇航1-電影題庫.html" },
+    { "source": "/find", "destination": "/神鬼奇航-找找看.html" }
   ]
 }
